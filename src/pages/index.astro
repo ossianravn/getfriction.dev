@@ -113,7 +113,6 @@ const filters: Array<{ value: "all" | Owner; label: string; count: number }> = [
       <ol class="steps">
         <li class="step">
           <div class="step__text">
-            <span class="step__number">1</span>
             <h3>Your agent writes a note and keeps working</h3>
             <p>
               Setup adds an instruction of about 600 words to your agent. When a
@@ -141,7 +140,6 @@ const filters: Array<{ value: "all" | Owner; label: string; count: number }> = [
 
         <li class="step">
           <div class="step__text">
-            <span class="step__number">2</span>
             <h3>Ask for a review when you want one</h3>
             <p>
               Say “review my Friction notes”. Your agent reads every note for
@@ -182,12 +180,12 @@ const filters: Array<{ value: "all" | Owner; label: string; count: number }> = [
 
         <li class="step">
           <div class="step__text">
-            <span class="step__number">3</span>
             <h3>Fix the problems you choose</h3>
             <p>
               Name a problem, and your agent fixes it, checks that the fix works
-              and closes the notes it covered. Set up Friction with
-              <code>--fix-in-session on</code>, and your agent also fixes small
+              and closes the notes it covered. Set up Friction with <code
+                >--fix-in-session on</code
+              >, and your agent also fixes small
               problems in the repository as soon as it notes them, such as a
               wrong line in a doc or a broken script, and tells you what it
               changed.
@@ -271,19 +269,20 @@ const filters: Array<{ value: "all" | Owner; label: string; count: number }> = [
           <tr>
             <th scope="col">Agent</th>
             <th scope="col">Setup command</th>
-            <th scope="col">Status</th>
           </tr>
         </thead>
         <tbody>
           {
             agents.map((agent) => (
               <tr>
-                <th scope="row">{agent.name}</th>
+                <th scope="row">
+                  {agent.name}
+                  <span class="agents__status">{agent.status}</span>
+                </th>
                 <td>
                   <Command text={agent.command} />
                   {agent.detail && <p class="agents__detail">{agent.detail}</p>}
                 </td>
-                <td>{agent.status}</td>
               </tr>
             ))
           }
@@ -299,7 +298,9 @@ const filters: Array<{ value: "all" | Owner; label: string; count: number }> = [
         {
           privacyFacts.map((fact) => (
             <li>
-              <InlineCode text={fact} />
+              <span class="privacy__text">
+                <InlineCode text={fact} />
+              </span>
             </li>
           ))
         }

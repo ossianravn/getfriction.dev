@@ -116,6 +116,22 @@ export const exampleNotes: ExampleNote[] = [
     body: "Three modules are called `session` (auth, analytics and player), so it was unclear which one owns playback state. Cost: reading all three before a two-line change. Fix: name each module after what it holds.",
   },
   {
+    id: "fr_4f8a2c6e0b1d43e9a7c5b3d1f9e2a68c",
+    owner: "rules",
+    repository: "storefront",
+    branch: "feature/search",
+    time: "2026-11-18 16:21 UTC",
+    body: "Started the dev server while another project's server already held port 3000. The new one quietly moved to 3001, and the browser kept showing the other app. Cost: 20 minutes debugging the wrong app. Fix: an agent rule to check which project a port serves before testing.",
+  },
+  {
+    id: "fr_d3b7e1a9c5f240d8b6e2a4c0f8d1b37e",
+    owner: "tool",
+    repository: "billing-service",
+    branch: "fix/rounding",
+    time: "2026-11-18 10:37 UTC",
+    body: "The terminal tool cut a long test log at 30,000 characters, and the failing test's name was in the part it dropped. Cost: a full rerun. Workaround: write long output to a file and read its end.",
+  },
+  {
     id: "fr_1b5d8f2a6c0e43b7d9a1c4e8b2f6d05a",
     owner: "repo",
     repository: "analytics-dashboard",

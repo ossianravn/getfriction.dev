@@ -47,7 +47,8 @@
   --measure: 36em;
   --content: 72rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-space: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --section-space: clamp(5rem, 3.5rem + 4.5vw, 8rem);
+  --head-gap: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
   --radius: 0.875rem;
   --header-height: 4rem;
 }

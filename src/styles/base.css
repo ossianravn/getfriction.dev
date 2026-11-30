@@ -73,9 +73,9 @@ code {
   font-variant-ligatures: none;
 }
 
-/* Inline code in prose: monospace in ink, kept on one line, no chip. */
-:where(p, li, dd, td) > code {
-  color: var(--ink);
+/* Inline code in prose: the surrounding text's colour, kept on one line, no chip. */
+:where(p, li, dd, td, .privacy__text) > code {
+  font-size: 0.875em;
   white-space: nowrap;
 }
 
