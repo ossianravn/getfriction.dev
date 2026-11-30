@@ -53,7 +53,7 @@ h3 {
   display: grid;
   /* minmax(0, …) stops a one-line command from widening the column past the screen. */
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "title" "entry" "text" "figure";
+  grid-template-areas: "title" "text" "figure";
   column-gap: 4rem;
   align-items: start;
   padding-top: clamp(3rem, 1.75rem + 3.5vw, 5rem);
@@ -63,15 +63,9 @@ h3 {
   grid-area: title;
 }
 
-.entry {
-  grid-area: entry;
-  max-width: 28rem;
-  margin-top: 2rem;
-}
-
 .hero__text {
   grid-area: text;
-  margin-top: 2rem;
+  margin-top: 2.25rem;
 }
 
 .hero__figure {
@@ -79,63 +73,10 @@ h3 {
   margin-top: 3rem;
 }
 
-/* A dictionary entry: headword, pronunciation, part of speech, numbered senses. */
-.entry__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.625rem;
-  text-box: trim-start cap alphabetic;
-}
-
-.entry dfn {
-  font-size: 1.375rem;
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-/* System fonts carry the IPA letters; Geist would fall back mid-word. */
-.entry__sound {
-  color: var(--ink-3);
-  font-family: system-ui, sans-serif;
-  font-size: var(--text-small);
-}
-
-.entry__head i {
-  color: var(--ink-3);
-  font-size: var(--text-small);
-  font-style: normal;
-}
-
-/* Sense numbers start on the headword's left edge, not indented by a list marker. */
-.entry__senses {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 0.875rem;
-  color: var(--ink-2);
-  font-size: var(--text-small);
-  counter-reset: sense;
-}
-
-.entry__senses li {
-  position: relative;
-  padding-left: 1.25rem;
-  counter-increment: sense;
-}
-
-.entry__senses li::before {
-  position: absolute;
-  left: 0;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-  content: counter(sense) ".";
-}
-
-.entry__senses q {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--ink-3);
+/* The opening sentence says what Friction is; the rest says what it does. */
+.lede strong {
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .hero h1 {
@@ -198,7 +139,7 @@ h3 {
   max-width: 30rem;
 }
 
-/* The explanation's first line starts level with the example note beside it. */
+/* Trimmed so the gap under the headline is measured between visible letters. */
 .lede {
   text-box: trim-start cap alphabetic;
 }
@@ -209,22 +150,19 @@ h3 {
   font-size: var(--text-meta);
 }
 
-/* Side by side only when the text column keeps the install command on one line. */
 /*
- * Two rows on wide screens: the headline beside the dictionary entry (shared cap
- * line), then the explanation beside the example note (shared top line).
+ * Side by side only when the text column keeps the install command on one line.
+ * The example note's top lines up with the headline's capitals.
  */
 @media (min-width: 72rem) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
     grid-template-areas:
-      "title entry"
+      "title figure"
       "text figure";
-    row-gap: 2.25rem;
+    grid-template-rows: auto 1fr;
   }
 
-  .entry,
-  .hero__text,
   .hero__figure {
     margin-top: 0;
   }

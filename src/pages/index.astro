@@ -31,7 +31,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 
 const title = "Friction: let completed tasks improve the next one";
 const description =
-  "Friction is a small open-source CLI. Your coding agent writes a short note when something slows it down; later it reviews the notes, finds the causes and fixes them. Notes stay on your computer.";
+  "Friction is a small open-source command-line tool that keeps a private log of what slows your coding agent down. Later, your agent reads the notes, finds the causes and fixes them.";
 
 const filters: Array<{ value: "all" | Owner; label: string; count: number }> = [
   { value: "all", label: "All", count: exampleNotes.length },
@@ -79,26 +79,13 @@ const filters: Array<{ value: "all" | Owner; label: string; count: number }> = [
   <main id="main" tabindex="-1">
     <section class="hero" id="top">
       <h1 class="hero__title">Let completed tasks improve the next one.</h1>
-      <div class="entry" role="group" aria-label="Dictionary entry for friction">
-        <p class="entry__head">
-          <dfn>fric·tion</dfn>
-          <span class="entry__sound">/ˈfrɪk.ʃən/</span>
-          <i>noun</i>
-        </p>
-        <ol class="entry__senses">
-          <li>The resistance one surface meets when it moves over another.</li>
-          <li>
-            Anything that makes a task slower or harder than it needs to be.
-            <q>The missing setup step was the biggest source of friction.</q>
-          </li>
-        </ol>
-      </div>
       <div class="hero__text">
         <p class="lede">
-          Friction is a small open-source CLI that lets your coding agent write a
-          short note whenever something slows it down: a stale README, a flaky
-          test, a command that fails on Windows. Later, your agent reads the
-          notes, finds the causes and fixes them.
+          <strong>Friction is a small command-line tool that keeps a private log
+          of what slows your coding agent down.</strong> When a stale README, a
+          flaky test or a command that fails on Windows costs your agent time,
+          it writes a short note there. Later, it reads the notes, finds the
+          causes and fixes them.
         </p>
         <CopyCommand command={installCommand} label="Copy install command" />
         <p class="hero__next">
