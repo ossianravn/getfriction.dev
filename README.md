@@ -29,6 +29,13 @@ The version number and the latest releases are read at request time from the npm
 registry and from `CHANGELOG.md` in the Friction repository, cached for an hour.
 If either fetch fails, the page uses `src/data/changelog-snapshot.md`.
 
+## Deploying
+
+Dokploy builds and deploys the site from the `codex/prototype-landing-page`
+branch; a push to `main` deploys nothing. Commit there and push (no pull
+requests). The new version is live on https://getfriction.dev/ about four
+minutes later; fetch the page to confirm.
+
 ## Integrations
 
 - `@astrojs/node` for standalone Node SSR
