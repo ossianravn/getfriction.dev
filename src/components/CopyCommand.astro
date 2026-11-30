@@ -1,0 +1,23 @@
+---
+import Command from "@/components/Command.astro";
+import Icon from "@/components/Icon.astro";
+
+type Props = { command: string; label: string; class?: string };
+
+const { command, label, class: className } = Astro.props;
+---
+
+<div class:list={["command", className]}>
+  <span class="command__prompt" aria-hidden="true">$</span>
+  <span class="command__text"><Command text={command} /></span>
+  <button
+    class="command__copy"
+    type="button"
+    data-copy={command}
+    aria-label={label}
+    title={label}
+  >
+    <Icon name="copy" class="command__icon command__icon--copy" />
+    <Icon name="check" class="command__icon command__icon--done" />
+  </button>
+</div>

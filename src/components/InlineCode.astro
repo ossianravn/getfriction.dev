@@ -1,0 +1,15 @@
+---
+/** Renders plain text in which `backticks` mark inline code. */
+type Props = { text: string };
+
+const escape = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+const html = escape(Astro.props.text).replace(/`([^`]+)`/g, "<code>$1</code>");
+---
+
+<Fragment set:html={html} />

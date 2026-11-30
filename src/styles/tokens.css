@@ -1,0 +1,61 @@
+/*
+ * Every colour is a light-dark() pair. The page follows the system setting unless
+ * the visitor picks Light or Dark, which sets data-theme on <html>.
+ */
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#fbfaf7, #0b0b0a);
+  --surface: light-dark(#ffffff, #141413);
+  --surface-sunken: light-dark(#f3f2ed, #111110);
+  --header: light-dark(rgb(251 250 247 / 82%), rgb(11 11 10 / 78%));
+
+  --ink: light-dark(#18181a, #f2f1ec);
+  --ink-2: light-dark(#55554e, #b5b4ac);
+  --ink-3: light-dark(#6b6b62, #8d8c84);
+
+  --line: light-dark(#e5e3dc, #262624);
+  --line-strong: light-dark(#d4d2ca, #363632);
+
+  /* Text-safe brand colours, and brighter marks for glyphs that carry no text. */
+  --green: light-dark(#1f7a35, #74d189);
+  --orange: light-dark(#9a5500, #ffb02e);
+  --green-mark: light-dark(#2f9e4b, #62c476);
+  --orange-mark: #ffa40b;
+  --green-tint: light-dark(rgb(31 122 53 / 9%), rgb(116 209 137 / 11%));
+  --orange-tint: light-dark(rgb(154 85 0 / 9%), rgb(255 176 46 / 11%));
+  --neutral-tint: light-dark(rgb(24 24 26 / 6%), rgb(242 241 236 / 8%));
+
+  /* light-dark() takes colours only, so shadows are built from colour tokens. */
+  --shadow-near: light-dark(rgb(24 24 26 / 5%), transparent);
+  --shadow-far: light-dark(rgb(24 24 26 / 9%), rgb(0 0 0 / 45%));
+  --shadow-card: 0 1px 2px var(--shadow-near);
+  --shadow-raised: 0 1px 2px var(--shadow-near), 0 18px 40px -20px var(--shadow-far);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Consolas,
+    monospace;
+
+  --text-meta: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lede: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-h3: 1.1875rem;
+  --text-h2: clamp(1.875rem, 1.45rem + 1.6vw, 2.625rem);
+  --text-h1: clamp(2.5rem, 1.7rem + 3.2vw, 4.25rem);
+
+  --measure: 36em;
+  --content: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --radius: 0.875rem;
+  --header-height: 4rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

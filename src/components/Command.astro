@@ -1,0 +1,13 @@
+---
+/**
+ * A shell command that may wrap only between its words, never after the hyphen
+ * inside an option such as --apply.
+ */
+type Props = { text: string };
+
+const words = Astro.props.text.split(" ");
+---
+
+<code class="cmd">{words.map((word, index) => (
+  <Fragment>{index > 0 && " "}<span class="cmd__word">{word}</span></Fragment>
+))}</code>

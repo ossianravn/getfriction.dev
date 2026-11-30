@@ -1,0 +1,509 @@
+/* Shared section frame: one content edge, a hairline between sections. */
+
+.hero,
+.section {
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--line);
+}
+
+.section__head {
+  max-width: 42rem;
+  margin-bottom: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+}
+
+.section__head h2,
+.final h2 {
+  font-size: var(--text-h2);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.section__head p {
+  max-width: var(--measure);
+  margin-top: 1rem;
+  color: var(--ink-2);
+  font-size: 1.125rem;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+/* Hero */
+
+.hero {
+  display: grid;
+  /* minmax(0, …) stops a one-line command from widening the column past the screen. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+}
+
+.hero h1 {
+  max-width: 13ch;
+  font-size: var(--text-h1);
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+}
+
+.lede {
+  max-width: 34em;
+  margin-top: 1.5rem;
+  color: var(--ink-2);
+  font-size: var(--text-lede);
+  line-height: 1.55;
+}
+
+.hero .command {
+  margin-top: 2rem;
+}
+
+.hero__next,
+.final__next {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.hero__next {
+  margin-top: 0.875rem;
+}
+
+.hero__next a {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+
+.hero__next a:hover {
+  text-decoration-color: currentColor;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.75rem;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.hero__figure {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.hero__figure figcaption {
+  color: var(--ink-3);
+  font-size: var(--text-meta);
+  text-align: center;
+}
+
+@media (min-width: 62rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .hero__figure {
+    justify-self: end;
+  }
+}
+
+/* How it works */
+
+.steps {
+  display: grid;
+  gap: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.step {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.step__number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+
+.step__text p {
+  max-width: var(--measure);
+  margin-top: 0.625rem;
+  color: var(--ink-2);
+}
+
+@media (min-width: 56rem) {
+  .step {
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+.review {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.review th,
+.review td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.review thead th {
+  padding-top: 0;
+  color: var(--ink-3);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.review tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.review tbody th {
+  font-weight: 500;
+}
+
+.review td {
+  color: var(--ink-2);
+}
+
+.review :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.review :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.report {
+  display: grid;
+  gap: 0.75rem;
+  font-size: var(--text-small);
+}
+
+.report div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.report dt {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* Examples */
+
+.examples__filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  margin-bottom: 1.75rem;
+}
+
+.examples__caption {
+  color: var(--ink-3);
+  font-size: var(--text-small);
+}
+
+.examples__filter .segmented {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.agents__detail {
+  margin-top: 0.25rem;
+  color: var(--ink-3);
+  font-size: var(--text-meta);
+}
+
+.examples__grid {
+  columns: 3 19rem;
+  column-gap: 1.25rem;
+}
+
+.examples__grid .note {
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+}
+
+.examples:has(input[value="repo"]:checked) .note:not([data-owner="repo"]),
+.examples:has(input[value="rules"]:checked) .note:not([data-owner="rules"]),
+.examples:has(input[value="tool"]:checked) .note:not([data-owner="tool"]) {
+  display: none;
+}
+
+/* Agents */
+
+.agents__table {
+  width: 100%;
+  max-width: 58rem;
+  border-collapse: collapse;
+}
+
+.agents__table th,
+.agents__table td {
+  padding: 0.875rem 1.25rem 0.875rem 0;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.agents__table thead th {
+  padding-top: 0;
+  color: var(--ink-3);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.agents__table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.agents__table tbody th {
+  width: 11rem;
+  font-weight: 600;
+}
+
+.agents__table td {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+/* Long commands break at their spaces rather than widening the table. */
+.agents__table td > code {
+  white-space: normal;
+}
+
+.agents__table td:last-child {
+  width: 9rem;
+  padding-right: 0;
+  white-space: nowrap;
+}
+
+/* Privacy and releases: heading beside the list on wide screens. */
+
+.privacy__list li {
+  position: relative;
+  max-width: var(--measure);
+  padding: 1rem 0 1rem 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.privacy__list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.privacy__list li::before {
+  position: absolute;
+  top: 1.65rem;
+  left: 0.125rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background: var(--green-mark);
+  content: "";
+}
+
+.release {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.release header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.release h3 {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.release time {
+  color: var(--ink-3);
+  font-size: var(--text-meta);
+}
+
+.release ul {
+  display: grid;
+  gap: 0.5rem;
+  max-width: var(--measure);
+  padding-left: 1.125rem;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  list-style: disc;
+}
+
+.release li::marker {
+  color: var(--ink-3);
+}
+
+.releases .text-link {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 62rem) {
+  .privacy,
+  .releases {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .privacy .section__head,
+  .releases .section__head {
+    margin-bottom: 0;
+  }
+
+  .release {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .release header {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .releases .release:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .releases .text-link {
+    grid-column: 2;
+  }
+}
+
+/* Final call to action */
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.final .command {
+  margin-top: 0.5rem;
+}
+
+/* Footer */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 2rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: var(--text-meta);
+}
+
+.site-footer ul {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+}
+
+/* Narrow screens */
+
+@media (max-width: 56rem) {
+  .site-header nav {
+    display: none;
+  }
+
+  .site-header__end {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 24rem) {
+  /* The smallest phones keep GitHub in the header; npm stays in the footer. */
+  .site-header .icon-link[href*="npmjs"] {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  /* The whole command stays visible: it breaks at its spaces instead of scrolling. */
+  .command__text {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 40rem) {
+  .examples__filter label > span {
+    padding-inline: 0.5625rem;
+  }
+
+  .review thead,
+  .agents__table thead {
+    display: none;
+  }
+
+  .review tbody tr,
+  .agents__table tbody tr {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 0.875rem;
+  }
+
+  .review :is(th, td),
+  .agents__table :is(th, td) {
+    width: auto !important;
+    padding: 0 !important;
+  }
+
+  .review td[data-label]::before {
+    margin-inline-end: 0.375rem;
+    color: var(--ink-3);
+    content: attr(data-label) ":";
+  }
+
+  .agents__table tbody th {
+    margin-bottom: 0.25rem;
+  }
+}

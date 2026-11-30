@@ -22,16 +22,18 @@ npm run start
 ```
 
 The production build uses Astro 7 in server output mode with the official Node
-adapter. The document and static sections render on the server. React is limited
-to the copy-enabled AI Elements snippet and terminal islands.
+adapter. The page is plain Astro and CSS; two small inline scripts handle the
+copy buttons and the System/Light/Dark switch.
+
+The version number and the latest releases are read at request time from the npm
+registry and from `CHANGELOG.md` in the Friction repository, cached for an hour.
+If either fetch fails, the page uses `src/data/changelog-snapshot.md`.
 
 ## Integrations
 
 - `@astrojs/node` for standalone Node SSR
-- `@astrojs/react` for focused React islands
 - `@astrojs/sitemap` for sitemap generation
-- Tailwind CSS 4 through its official Vite plugin
-- Checked-in Shadcn UI and AI Elements component source
+- Geist and Geist Mono through Fontsource
 
 Canonical metadata, Open Graph and Twitter cards, JSON-LD, `robots.txt`, and
 sitemap discovery use `https://getfriction.dev` as the production origin.

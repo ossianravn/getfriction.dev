@@ -1,0 +1,20 @@
+---
+import InlineCode from "@/components/InlineCode.astro";
+import { ownerTags, type ExampleNote } from "@/content";
+
+type Props = { note: ExampleNote; class?: string };
+
+const { note, class: className } = Astro.props;
+---
+
+<article class:list={["note", className]} data-owner={note.owner}>
+  <header class="note__head">
+    <span class="note__owner">{ownerTags[note.owner]}</span>
+    <span class="note__where">{note.repository} · {note.branch}</span>
+  </header>
+  <p class="note__body"><InlineCode text={note.body} /></p>
+  <footer class="note__foot">
+    <code class="note__id" title="Note ID">{note.id.slice(0, 11)}</code>
+    <time datetime={note.time.replace(" UTC", "Z").replace(" ", "T")}>{note.time}</time>
+  </footer>
+</article>

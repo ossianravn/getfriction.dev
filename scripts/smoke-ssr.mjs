@@ -93,29 +93,18 @@ try {
   const homeHtml = await homeResponse.text();
 
   assert.equal(homeResponse.status, 200);
-  assert.match(homeHtml, /Your agent finished the task\./);
-  assert.match(homeHtml, /Local-first feedback for coding agents/);
-  assert.match(
-    homeHtml,
-    /Three steps\. Two Agent Skills\. You stay in control\./,
-  );
-  assert.match(homeHtml, /Your part/);
-  assert.match(homeHtml, /What Friction uses/);
-  assert.match(homeHtml, /CLI command/);
-  assert.match(homeHtml, /Agent Skill/);
-  assert.match(
-    homeHtml,
-    /Use Friction with the coding agent you already have\./,
-  );
-  assert.match(homeHtml, /Coming in 0\.2/);
-  assert.doesNotMatch(
-    homeHtml,
-    /Workspace managed|Private data plane|deterministic setup catalog/,
-  );
-  assert.match(
-    homeHtml,
-    /Remote and sandboxed agents need Friction installed inside that\s+environment/,
-  );
+  assert.match(homeHtml, /Let completed tasks improve the next one\./);
+  assert.match(homeHtml, /How a note becomes a fix/);
+  assert.match(homeHtml, /What agents write down/);
+  assert.match(homeHtml, /class="note"[^>]*data-owner="rules"/);
+  assert.match(homeHtml, /friction setup claude-code/);
+  assert.match(homeHtml, /Your notes stay on your computer/);
+  assert.match(homeHtml, /class="release"/);
+  assert.match(homeHtml, />v\d+\.\d+\.\d+</);
+  assert.doesNotMatch(homeHtml, /Coming in 0\.2|class="eyebrow"/);
+  // The saved theme is applied before first paint, and the switch is server-rendered.
+  assert.match(homeHtml, /localStorage\.getItem\('theme'\)/);
+  assert.match(homeHtml, /class="theme-switch"/);
   assert.match(homeHtml, /GTM-PB7B63SH/);
   assert.match(
     homeHtml,
@@ -125,7 +114,7 @@ try {
     homeHtml,
     /G-HMVDT8P4W3|googletagmanager\.com\/gtag\/js/,
   );
-  assert.match(homeHtml, /Public-site analytics/);
+  assert.match(homeHtml, /This website uses Google Analytics\. The Friction CLI sends nothing\./);
   assert.doesNotMatch(homeHtml, /No telemetry/);
   assert.match(homeHtml, /rel="canonical" href="https:\/\/getfriction\.dev\/"/);
   assert.match(homeHtml, /type="application\/ld\+json"/);

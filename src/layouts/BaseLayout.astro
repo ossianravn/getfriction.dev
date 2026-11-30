@@ -1,15 +1,17 @@
 ---
-import "@/styles.css";
-import "@/styles/site-base.css";
-import "@/styles/landing-core.css";
-import "@/styles/landing-ecosystem.css";
-import "@/styles/landing-secondary.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+import "@/styles/components.css";
+import "@/styles/sections.css";
 
-import { packageVersion, productLinks } from "@/content";
+import { productLinks } from "@/content";
 
 type Props = {
   title: string;
   description: string;
+  version: string;
   canonicalPath?: string;
   robots?: string;
 };
@@ -17,6 +19,7 @@ type Props = {
 const {
   title,
   description,
+  version,
   canonicalPath = Astro.url.pathname,
   robots = "index, follow, max-image-preview:large",
 } = Astro.props;
@@ -45,7 +48,7 @@ const structuredData = {
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Windows, macOS, Linux",
       softwareRequirements: "Node.js 24 or newer",
-      softwareVersion: packageVersion,
+      ...(version ? { softwareVersion: version } : {}),
       description,
       url: Astro.site.href,
       downloadUrl: productLinks.npm,
@@ -71,18 +74,23 @@ const tagManagerScript = [
   "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);",
   "})(window,document,'script','dataLayer','GTM-PB7B63SH');",
 ].join("\n");
+// Runs before first paint so a saved Light or Dark choice never flashes the other.
+const themeScript =
+  "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="system">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#060606" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0a" media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={themeScript}></script>
 
     <title>{title}</title>
     {
@@ -139,5 +147,23 @@ const tagManagerScript = [
       )
     }
     <slot />
+    <script>
+      for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+        const label = button.getAttribute("aria-label") ?? "Copy";
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy ?? "");
+            button.dataset.state = "done";
+            button.setAttribute("aria-label", "Copied");
+          } catch {
+            button.setAttribute("aria-label", "Copy failed");
+          }
+          window.setTimeout(() => {
+            delete button.dataset.state;
+            button.setAttribute("aria-label", label);
+          }, 1600);
+        });
+      }
+    </script>
   </body>
 </html>

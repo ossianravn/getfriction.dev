@@ -1,0 +1,355 @@
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--line);
+  background: var(--header);
+  backdrop-filter: saturate(1.4) blur(14px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.site-header nav {
+  margin-inline: auto;
+}
+
+.site-header nav ul {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.site-header nav a {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.site-header nav a:hover {
+  color: var(--ink);
+}
+
+.site-header__end {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.brand__prompt {
+  margin-inline-end: 0.15em;
+  color: var(--green-mark);
+  font-weight: 700;
+}
+
+.brand__cursor {
+  width: 0.5em;
+  height: 0.95em;
+  margin-inline-start: 0.12em;
+  background: var(--orange-mark);
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  color: var(--ink-2);
+}
+
+.icon-link:hover {
+  background: var(--neutral-tint);
+  color: var(--ink);
+}
+
+/* Segmented controls: the theme switch and the example filter. */
+
+.theme-switch,
+.segmented {
+  display: inline-flex;
+  padding: 0.1875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: var(--surface-sunken);
+}
+
+.theme-switch {
+  margin-inline-end: 0.375rem;
+}
+
+.theme-switch label,
+.segmented label {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 0.4375rem;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.theme-switch label {
+  width: 1.875rem;
+  height: 1.625rem;
+}
+
+.theme-switch .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.theme-switch input,
+.segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-switch label:hover,
+.segmented label:hover {
+  color: var(--ink);
+}
+
+.theme-switch label:has(input:checked),
+.segmented label:has(input:checked) {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-card);
+}
+
+.theme-switch label:has(input:focus-visible),
+.segmented label:has(input:focus-visible) {
+  outline: 2px solid var(--orange-mark);
+  outline-offset: 1px;
+}
+
+.segmented label > span {
+  padding: 0.3125rem 0.75rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.segmented__count {
+  margin-inline-start: 0.25rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+/* Copyable command: as wide as the command it holds. */
+
+.command {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 100%;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.command__prompt {
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  user-select: none;
+}
+
+.command__text {
+  min-width: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.command__text code {
+  font-size: inherit;
+}
+
+.cmd__word {
+  white-space: nowrap;
+}
+
+.command__copy {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.command__copy:hover {
+  background: var(--neutral-tint);
+  color: var(--ink);
+}
+
+.command__icon {
+  grid-area: 1 / 1;
+  width: 1rem;
+  height: 1rem;
+}
+
+.command__icon--done,
+.command__copy[data-state="done"] .command__icon--copy {
+  opacity: 0;
+}
+
+.command__copy[data-state="done"] .command__icon--done {
+  opacity: 1;
+  color: var(--green);
+}
+
+/* Note card */
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.125rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.note--raised {
+  box-shadow: var(--shadow-raised);
+}
+
+.note__head,
+.note__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.note__owner {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--neutral-tint);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.note[data-owner="repo"] .note__owner {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.note[data-owner="rules"] .note__owner {
+  background: var(--orange-tint);
+  color: var(--orange);
+}
+
+.note__body {
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.note__foot {
+  justify-content: space-between;
+}
+
+.note__id {
+  font-size: inherit;
+}
+
+/* Panel: what a terminal, a review or a report shows. */
+
+.panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+}
+
+.panel__title {
+  padding: 0.6875rem 1.125rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.panel__body {
+  padding: 1.125rem;
+}
+
+.panel__body--mono {
+  display: grid;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.panel__prompt {
+  margin-inline-end: 0.625rem;
+  color: var(--green);
+  user-select: none;
+}
+
+.panel__output {
+  color: var(--ink-2);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.text-link .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--ink-3);
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
